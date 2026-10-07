@@ -16,4 +16,13 @@ message GenesisState {
     (gogoproto.nullable) = false];
   repeated Merchant merchant_list = 2 [(gogoproto.nullable) = false];
   uint64 merchant_count = 3;
+  repeated MerchantRequest merchant_requests = 4 [(gogoproto.nullable) = false];
+}
+
+// MerchantRequest preserves committed creation requests across genesis exports.
+message MerchantRequest {
+  string creator = 1;
+  string request_id = 2;
+  uint64 merchant_id = 3;
+  string payload_sha256 = 4;
 }

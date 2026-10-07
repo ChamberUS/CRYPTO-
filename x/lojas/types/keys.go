@@ -38,4 +38,5 @@ var (
 	MerchantKeyPrefix       = []byte{0x01}
 	MerchantByCreatorPrefix = []byte{0x02}
 	NextMerchantIDKey       = []byte{0x03}
+	MerchantRequestPrefix   = []byte{0x04}
 )

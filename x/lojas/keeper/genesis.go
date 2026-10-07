@@ -47,6 +47,9 @@ func (k Keeper) InitGenesis(ctx context.Context, genState types.GenesisState) er
 		}
 	}
 	k.SetNextMerchantID(sdkCtx, nextID)
+	for _, record := range genState.MerchantRequests {
+		k.setMerchantRequest(sdkCtx, record)
+	}
 
 	return nil
 }
@@ -76,6 +79,14 @@ func (k Keeper) ExportGenesis(ctx context.Context) (*types.GenesisState, error) 
 
 	// Sequência
 	genesis.MerchantCount = k.GetNextMerchantID(sdkCtx)
+	requests := prefix.NewStore(k.getStore(sdkCtx), types.MerchantRequestPrefix)
+	requestIter := requests.Iterator(nil, nil)
+	defer requestIter.Close()
+	for ; requestIter.Valid(); requestIter.Next() {
+		var record types.MerchantRequest
+		k.cdc.MustUnmarshal(requestIter.Value(), &record)
+		genesis.MerchantRequests = append(genesis.MerchantRequests, record)
+	}
 
 	return genesis, nil
 }

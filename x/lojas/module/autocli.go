@@ -40,7 +40,7 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 				{
 					RpcMethod:      "CreateLojista",
 					Use:            "create-lojista [nome] [endereco] [cpfcnpj] [telefone]",
-					Short:          "Envia uma tx CreateLojista",
+					Short:          "Deprecated: use create-merchant; CreateLojista is rejected",
 					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "nome"}, {ProtoField: "endereco"}, {ProtoField: "cpfcnpj"}, {ProtoField: "telefone"}},
 				},
 				{
@@ -52,8 +52,14 @@ func (am AppModule) AutoCLIOptions() *autocliv1.ModuleOptions {
 				{
 					RpcMethod:      "CreateMerchant",
 					Use:            "create-merchant [nome] [endereco] [operator-address] [kyc-ref] [document-hash] [kyc-status]",
-					Short:          "Cria merchant",
+					Short:          "Legacy V1 creation; new clients should use create-merchant-v2",
 					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "nome"}, {ProtoField: "endereco"}, {ProtoField: "operator_address"}, {ProtoField: "kyc_ref"}, {ProtoField: "document_hash"}, {ProtoField: "kyc_status"}},
+				},
+				{
+					RpcMethod:      "CreateMerchantV2",
+					Use:            "create-merchant-v2 [nome] [endereco] [operator-address] [kyc-ref] [document-hash] [kyc-status] [request-id]",
+					Short:          "Create a merchant with V2 idempotency; requires upgraded validators",
+					PositionalArgs: []*autocliv1.PositionalArgDescriptor{{ProtoField: "nome"}, {ProtoField: "endereco"}, {ProtoField: "operator_address"}, {ProtoField: "kyc_ref"}, {ProtoField: "document_hash"}, {ProtoField: "kyc_status"}, {ProtoField: "request_id"}},
 				},
 				{
 					RpcMethod:      "UpdateMerchant",

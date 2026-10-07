@@ -12,9 +12,10 @@ import (
 // CmdCreateLojista cria um comando CLI para enviar uma MsgCreateLojista
 func CmdCreateLojista() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:   "create-lojista [nome] [endereco] [cpfcnpj] [telefone]",
-		Short: "Cria um novo lojista",
-		Args:  cobra.ExactArgs(4),
+		Use:        "create-lojista [nome] [endereco] [cpfcnpj] [telefone]",
+		Short:      "Deprecated: use create-merchant; CreateLojista is rejected",
+		Deprecated: "use create-merchant; CreateLojista is rejected",
+		Args:       cobra.ExactArgs(4),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			clientCtx, err := client.GetClientTxContext(cmd)
 			if err != nil {

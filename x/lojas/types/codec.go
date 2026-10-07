@@ -10,6 +10,7 @@ import (
 func RegisterInterfaces(reg codectypes.InterfaceRegistry) {
 	reg.RegisterImplementations((*sdk.Msg)(nil),
 		&MsgCreateMerchant{},
+		&MsgCreateMerchantV2{},
 		&MsgUpdateMerchant{},
 		&MsgDeleteMerchant{},
 		&MsgCreateLojista{},

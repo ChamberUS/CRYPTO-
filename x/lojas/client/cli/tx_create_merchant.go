@@ -13,7 +13,7 @@ import (
 func CmdCreateMerchant() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-merchant [nome] [endereco] [operator-address] [kyc-ref] [document-hash] [kyc-status]",
-		Short: "Cria um novo merchant",
+		Short: "Legacy V1 merchant creation; new clients should use create-merchant-v2",
 		Args:  cobra.ExactArgs(6),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			clientCtx, err := client.GetClientTxContext(cmd)

@@ -1,6 +1,10 @@
 package types
 
-import "fmt"
+import (
+	"encoding/hex"
+	"fmt"
+	sdk "github.com/cosmos/cosmos-sdk/types"
+)
 
 // DefaultGenesis returns the default genesis state
 func DefaultGenesis() *GenesisState {
@@ -26,6 +30,32 @@ func (gs GenesisState) Validate() error {
 
 	if gs.Params == (Params{}) {
 		gs.Params = DefaultParams()
+	}
+	requests := make(map[[2]string]bool)
+	for _, record := range gs.MerchantRequests {
+		key := [2]string{record.Creator, record.RequestId}
+		if requests[key] {
+			return fmt.Errorf("duplicate merchant request")
+		}
+		requests[key] = true
+		if _, err := sdk.AccAddressFromBech32(record.Creator); err != nil {
+			return fmt.Errorf("invalid merchant request creator: %w", err)
+		}
+		if !ValidMerchantRequestID(record.RequestId) {
+			return fmt.Errorf("invalid merchant request id")
+		}
+		hash, err := hex.DecodeString(record.PayloadSha256)
+		if err != nil || len(hash) != 32 {
+			return fmt.Errorf("invalid merchant request payload hash")
+		}
+		if record.MerchantId == 0 || record.MerchantId >= merchantCount {
+			return fmt.Errorf("merchant request references an unallocated merchant id")
+		}
+		for _, merchant := range gs.MerchantList {
+			if merchant.Id == record.MerchantId && merchant.Creator != record.Creator {
+				return fmt.Errorf("merchant request creator mismatch")
+			}
+		}
 	}
 
 	return gs.Params.Validate()

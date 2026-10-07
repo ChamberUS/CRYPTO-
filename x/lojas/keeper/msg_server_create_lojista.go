@@ -6,14 +6,9 @@ import (
 	"github.com/buynnex-corp/byx/x/lojas/types"
 
 	errorsmod "cosmossdk.io/errors"
+	sdkerrors "github.com/cosmos/cosmos-sdk/types/errors"
 )
 
 func (k msgServer) CreateLojista(ctx context.Context, msg *types.MsgCreateLojista) (*types.MsgCreateLojistaResponse, error) {
-	if _, err := k.addressCodec.StringToBytes(msg.Creator); err != nil {
-		return nil, errorsmod.Wrap(err, "invalid authority address")
-	}
-
-	// TODO: Handle the message
-
-	return &types.MsgCreateLojistaResponse{}, nil
+	return nil, errorsmod.Wrap(sdkerrors.ErrNotSupported, "CreateLojista is deprecated; use CreateMerchant")
 }
