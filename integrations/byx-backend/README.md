@@ -59,7 +59,7 @@ Copie `.env.example` para `/etc/byx/byx-backend.env` ou carregue no ambiente do 
 
 ```sh
 BYX_NODE_RPC=tcp://127.0.0.1:26657
-CHAIN_ID=byx-devnet
+CHAIN_ID=byx
 BYXD_HOME=/var/lib/byxd
 KEYRING_BACKEND=test
 NODE_ENV=development

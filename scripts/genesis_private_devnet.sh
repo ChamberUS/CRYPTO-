@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CHAIN_ID="${CHAIN_ID:-byx-devnet-private-1}"
+CHAIN_ID="${CHAIN_ID:-byx}"
 MONIKER="${MONIKER:-byx-devnet}"
 HOME_DIR="${HOME_DIR:-$(pwd)/.byx-devnet-private}"
 KEYRING_BACKEND="${KEYRING_BACKEND:-test}"

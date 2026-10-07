@@ -28,7 +28,8 @@ func (m msgServer) IssueCertificate(goCtx context.Context, msg *types.MsgIssueCe
 	if msg.MerchantId == 0 {
 		return nil, errorsmod.Wrap(sdkerrors.ErrInvalidRequest, "merchant_id must be > 0")
 	}
-	if msg.SerialHash == "" {
+	serial := strings.TrimSpace(msg.SerialHash)
+	if serial == "" {
 		return nil, errorsmod.Wrap(sdkerrors.ErrInvalidRequest, "serial_hash is required")
 	}
 	if msg.ImageUri == "" || msg.ImageSha256 == "" || msg.ImageSeed == "" {
@@ -80,7 +81,7 @@ func (m msgServer) IssueCertificate(goCtx context.Context, msg *types.MsgIssueCe
 		Category:      strings.ToUpper(msg.Category),
 		Brand:         msg.Brand,
 		Model:         msg.Model,
-		SerialHash:    strings.ToLower(msg.SerialHash),
+		SerialHash:    strings.ToLower(serial),
 		Condition:     msg.Condition,
 		Notes:         msg.Notes,
 		ImageUri:      msg.ImageUri,

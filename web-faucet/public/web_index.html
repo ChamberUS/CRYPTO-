@@ -125,6 +125,7 @@
             bech32PrefixConsPub: "byxvalconspub",
           },
           currencies:    [{ coinDenom:"BYX", coinMinimalDenom:"ubyx", coinDecimals:6 }],
+          // POLICY_PENDING: zero steps are placeholders, not a consensus gas-price requirement.
           feeCurrencies: [{ coinDenom:"BYX", coinMinimalDenom:"ubyx", coinDecimals:6, gasPriceStep:{ low:0, average:0, high:0 } }],
           stakeCurrency: { coinDenom:"BYX", coinMinimalDenom:"ubyx", coinDecimals:6 },
           features: ["stargate","no-legacy-stdTx"],
