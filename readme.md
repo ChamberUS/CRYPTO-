@@ -10,6 +10,10 @@ Monetary unit convention:
 - human display denom: `BYX`
 - conversion: `1 BYX = 1_000_000 ubyx`
 
+Canonical product chain ID: `byx`. See [the chain contract](docs/byx_chain_contract.md)
+for metadata, merchant retry semantics, OPTION A fee allocation and the
+`POLICY_PENDING` gas-price decision.
+
 ---
 
 ## Project status
