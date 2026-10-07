@@ -4,6 +4,8 @@ import (
 	"context"
 
 	"cosmossdk.io/collections"
+	"cosmossdk.io/store/prefix"
+	sdk "github.com/cosmos/cosmos-sdk/types"
 
 	"github.com/buynnex-corp/byx/x/payments/types"
 )
@@ -18,6 +20,8 @@ func (k Keeper) InitGenesis(ctx context.Context, genState types.GenesisState) er
 		return err
 	}
 
+	sdkCtx := sdk.UnwrapSDKContext(ctx)
+	nextID := genState.PaymentRequestCount
 	for _, pr := range genState.PaymentRequests {
 		if err := k.PaymentRequests.Set(ctx, pr.Id, pr); err != nil {
 			return err
@@ -25,9 +29,18 @@ func (k Keeper) InitGenesis(ctx context.Context, genState types.GenesisState) er
 		if err := k.PaymentRequestsByLoja.Set(ctx, collections.Join(pr.LojaId, pr.Id)); err != nil {
 			return err
 		}
+		k.SetPaymentRequest(sdkCtx, pr)
+		k.AddPaymentRequestToLojaIndex(sdkCtx, pr.LojaId, pr.Id)
+		if pr.Status == types.PaymentStatus_PAYMENT_STATUS_PENDING {
+			k.SetDedupeRequestID(sdkCtx, pr.LojaId, pr.GetAmountUbyx(), pr.Memo, pr.Id)
+		}
+		if pr.Id >= nextID {
+			nextID = pr.Id + 1
+		}
 	}
 
-	if err := k.PaymentRequestSeq.Set(ctx, genState.PaymentRequestCount); err != nil {
+	k.SetNextPaymentRequestID(sdkCtx, nextID)
+	if err := k.PaymentRequestSeq.Set(ctx, nextID); err != nil {
 		return err
 	}
 
@@ -44,17 +57,16 @@ func (k Keeper) ExportGenesis(ctx context.Context) (*types.GenesisState, error) 
 		return nil, err
 	}
 
-	err = k.PaymentRequests.Walk(ctx, nil, func(_ uint64, pr types.PaymentRequest) (bool, error) {
+	sdkCtx := sdk.UnwrapSDKContext(ctx)
+	store := prefix.NewStore(k.getStore(sdkCtx), types.PaymentRequestKeyPrefix)
+	iterator := store.Iterator(nil, nil)
+	defer iterator.Close()
+	for ; iterator.Valid(); iterator.Next() {
+		var pr types.PaymentRequest
+		k.cdc.MustUnmarshal(iterator.Value(), &pr)
 		genesis.PaymentRequests = append(genesis.PaymentRequests, pr)
-		return false, nil
-	})
-	if err != nil {
-		return nil, err
 	}
-
-	if genesis.PaymentRequestCount, err = k.PaymentRequestSeq.Peek(ctx); err != nil {
-		return nil, err
-	}
+	genesis.PaymentRequestCount = k.GetNextPaymentRequestID(sdkCtx)
 
 	return genesis, nil
 }
