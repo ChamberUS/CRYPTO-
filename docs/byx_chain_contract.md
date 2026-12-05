@@ -21,10 +21,31 @@ rename an existing chain database or migrate its state.
 
 ## Gas price
 
-**POLICY_PENDING**. Keplr's existing zero gas-price steps are placeholders,
-not a consensus requirement or denomination metadata. This change selects
-no economic gas price. A node's `minimum-gas-prices` remains an independent
-local admission policy; a synthetic QA fixture may configure its own value.
+**APPROVED** (2026-12-05), as proposed in
+[gas_policy_technical_closure.md](gas_policy_technical_closure.md).
+Gas price is an off-chain operational and wallet policy, not a consensus
+parameter. Monetary unit: `1000000ubyx = 1BYX`.
+
+| Mode | Price (ubyx/gas) | Use |
+| --- | --- | --- |
+| LOW | 0.020 | Network floor; nodes' `minimum-gas-prices` |
+| STANDARD | 0.025 | Default for wallets, CLI scripts and the app |
+| HIGH | 0.050 | Priority option |
+
+- Public nodes use `minimum-gas-prices = "0.020ubyx"`. Each validator still
+  owns its own `app.toml`; the value is coordinated, not enforced by consensus.
+- Fee = `ceil(gasLimit × gasPrice)`, as in the SDK client and CheckTx checker.
+  Never compute the fee from `gasUsed` when the signed gas limit is larger.
+- App safety contract (option C + D): automatic network-fee cap
+  `50000ubyx = 0.05BYX` per transaction, global adjusted-gas cap `2000000`.
+  Effective gas ceiling per mode: LOW and STANDARD 2000000, HIGH 1000000.
+  A user may choose a lower personal cap. If the adjusted limit does not fit,
+  stop before signing; never clamp gas, raise the cap or switch mode silently.
+- Keplr `gasPriceStep`: low 0.020, average 0.025, high 0.050.
+
+This decision unblocks the gas-price prerequisite of transaction integration.
+It does not by itself enable transactions in the app (production remains
+`TX_DISABLED`), approve a real signer, or authorize a mainnet launch.
 
 ## Merchant creation
 
@@ -106,5 +127,5 @@ this restoration does not change expiration or settlement rules.
 This contract concerns `byxd`. EVM remains **PARTIAL** and `evmd-fork` is
 unchanged. Contract closure does not authorize BYX-MVP integration, public
 production deployment, or a permanent QA node. Read-only integration readiness
-is separate from transaction integration: the latter remains blocked by
-`GAS_PRICE_POLICY_PENDING` until an economic gas-price decision is approved.
+is separate from transaction integration: its gas-price prerequisite is satisfied by the approved
+policy above; enabling it still requires separate approval of the app signer.

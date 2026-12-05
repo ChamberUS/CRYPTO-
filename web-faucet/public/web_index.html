@@ -125,8 +125,8 @@
             bech32PrefixConsPub: "byxvalconspub",
           },
           currencies:    [{ coinDenom:"BYX", coinMinimalDenom:"ubyx", coinDecimals:6 }],
-          // POLICY_PENDING: zero steps are placeholders, not a consensus gas-price requirement.
-          feeCurrencies: [{ coinDenom:"BYX", coinMinimalDenom:"ubyx", coinDecimals:6, gasPriceStep:{ low:0, average:0, high:0 } }],
+          // Approved gas policy (docs/byx_chain_contract.md): LOW 0.020, STANDARD 0.025, HIGH 0.050 ubyx/gas.
+          feeCurrencies: [{ coinDenom:"BYX", coinMinimalDenom:"ubyx", coinDecimals:6, gasPriceStep:{ low:0.020, average:0.025, high:0.050 } }],
           stakeCurrency: { coinDenom:"BYX", coinMinimalDenom:"ubyx", coinDecimals:6 },
           features: ["stargate","no-legacy-stdTx"],
         });
@@ -138,7 +138,7 @@
       const [acc] = await signer.getAccounts();
       const addr = acc?.address;
 
-      const gasPrice = GasPrice.fromString("0ubyx");
+      const gasPrice = GasPrice.fromString("0.025ubyx");
       const client   = await SigningStargateClient.connectWithSigner(rpc, signer, { prefix:"byx", aminoTypes:amino, gasPrice });
       const stargate = await StargateClient.connect(rpc);
 

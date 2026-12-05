@@ -12,7 +12,7 @@ Monetary unit convention:
 
 Canonical product chain ID: `byx`. See [the chain contract](docs/byx_chain_contract.md)
 for metadata, merchant retry semantics, OPTION A fee allocation and the
-`POLICY_PENDING` gas-price decision.
+approved gas-price policy (LOW 0.020 / STANDARD 0.025 / HIGH 0.050 ubyx per gas).
 
 ---
 

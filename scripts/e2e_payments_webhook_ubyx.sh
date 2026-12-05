@@ -137,7 +137,7 @@ tx_common_args() {
     --keyring-backend "$KEYRING_BACKEND"
     --chain-id "$chain_id"
     --node "$BYX_RPC"
-    --fees 0ubyx
+    --gas-prices 0.025ubyx
     --gas auto
     --gas-adjustment 1.3
     --broadcast-mode sync
@@ -161,7 +161,7 @@ fees=0ubyx
 gas=auto
 gas_adjustment=1.3
 keyring_backend=$KEYRING_BACKEND
-command=$BYXD_BIN tx payments create-payment-request $LOJA_ID $AMOUNT_UBYX --memo $E2E_MEMO --from $MERCHANT_KEY --keyring-backend $KEYRING_BACKEND --chain-id $chain_id --node $BYX_RPC --fees 0ubyx --gas auto --gas-adjustment 1.3 --broadcast-mode sync --yes --output json
+command=$BYXD_BIN tx payments create-payment-request $LOJA_ID $AMOUNT_UBYX --memo $E2E_MEMO --from $MERCHANT_KEY --keyring-backend $KEYRING_BACKEND --chain-id $chain_id --node $BYX_RPC --gas-prices 0.025ubyx --gas auto --gas-adjustment 1.3 --broadcast-mode sync --yes --output json
 EOF
   sed 's/^/CREATE_REQUEST_CMD /' "$CREATE_REQUEST_COMMAND_TXT" >&2
 }
@@ -179,7 +179,7 @@ fees=0ubyx
 gas=auto
 gas_adjustment=1.3
 keyring_backend=$KEYRING_BACKEND
-command=$BYXD_BIN tx payments pay-payment-request $req_id --from $PAYER_KEY --keyring-backend $KEYRING_BACKEND --chain-id $chain_id --node $BYX_RPC --fees 0ubyx --gas auto --gas-adjustment 1.3 --broadcast-mode sync --yes --output json
+command=$BYXD_BIN tx payments pay-payment-request $req_id --from $PAYER_KEY --keyring-backend $KEYRING_BACKEND --chain-id $chain_id --node $BYX_RPC --gas-prices 0.025ubyx --gas auto --gas-adjustment 1.3 --broadcast-mode sync --yes --output json
 EOF
   sed 's/^/PAY_REQUEST_CMD /' "$PAY_REQUEST_COMMAND_TXT" >&2
 }
