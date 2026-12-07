@@ -3,6 +3,8 @@ package app
 import (
 	_ "github.com/buynnex-corp/byx/x/certificados/module"
 	certificadostypes "github.com/buynnex-corp/byx/x/certificados/types"
+	_ "github.com/buynnex-corp/byx/x/exchange/module"
+	exchangemoduletypes "github.com/buynnex-corp/byx/x/exchange/types"
 	_ "github.com/buynnex-corp/byx/x/feesplit/module"
 	feesplittypes "github.com/buynnex-corp/byx/x/feesplit/types"
 	_ "github.com/buynnex-corp/byx/x/lojas/module"
@@ -90,6 +92,8 @@ var (
 		{Account: lojasmoduletypes.ModuleName, Permissions: []string{authtypes.Burner}},
 		{Account: feesplittypes.ModuleName, Permissions: []string{authtypes.Burner}},
 		{Account: feesplittypes.TreasuryModuleAccount},
+		// livro de ofertas: só guarda as reservas das ordens; não cria nem queima moedas
+		{Account: exchangemoduletypes.ModuleName},
 
 		// this line is used by starport scaffolding # stargate/app/maccPerms
 	}
@@ -105,6 +109,7 @@ var (
 		certificadostypes.ModuleName,
 		feesplittypes.ModuleName,
 		feesplittypes.TreasuryModuleAccount,
+		exchangemoduletypes.ModuleName,
 		// We allow the following module accounts to receive funds:
 		// govtypes.ModuleName
 	}
@@ -140,6 +145,7 @@ var (
 						certificadostypes.ModuleName,
 						lojasmoduletypes.ModuleName,
 						paymentsmoduletypes.ModuleName,
+						exchangemoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/beginBlockers
 					},
 					EndBlockers: []string{
@@ -152,6 +158,7 @@ var (
 						lojasmoduletypes.ModuleName,
 						paymentsmoduletypes.ModuleName,
 						feesplittypes.ModuleName,
+						exchangemoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/endBlockers
 					},
 					// The following is mostly only needed when ModuleName != StoreKey name.
@@ -189,6 +196,7 @@ var (
 
 						paymentsmoduletypes.ModuleName,
 						feesplittypes.ModuleName,
+						exchangemoduletypes.ModuleName,
 						// this line is used by starport scaffolding # stargate/app/initGenesis
 					},
 				}),
@@ -301,6 +309,10 @@ var (
 			{
 				Name:   feesplittypes.ModuleName,
 				Config: appconfig.WrapAny(&feesplittypes.Module{}),
+			},
+			{
+				Name:   exchangemoduletypes.ModuleName,
+				Config: appconfig.WrapAny(&exchangemoduletypes.Module{}),
 			},
 			// this line is used by starport scaffolding # stargate/app/moduleConfig
 		},

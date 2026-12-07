@@ -10,6 +10,7 @@ import (
 	upgradekeeper "cosmossdk.io/x/upgrade/keeper"
 	"io"
 
+	exchangemodulekeeper "github.com/buynnex-corp/byx/x/exchange/keeper"
 	feesplitmodulekeeper "github.com/buynnex-corp/byx/x/feesplit/keeper"
 	abci "github.com/cometbft/cometbft/abci/types"
 	dbm "github.com/cosmos/cosmos-db"
@@ -158,6 +159,7 @@ type App struct {
 	CertificadosKeeper certificadosmodulekeeper.Keeper
 	LojasKeeper        lojasmodulekeeper.Keeper
 	FeesplitKeeper     feesplitmodulekeeper.Keeper
+	ExchangeKeeper     exchangemodulekeeper.Keeper
 	// this line is used by starport scaffolding # stargate/app/keeperDeclaration
 
 	// simulation manager
@@ -242,6 +244,7 @@ func New(
 		&app.LojasKeeper,
 		&app.PaymentsKeeper,
 		&app.FeesplitKeeper,
+		&app.ExchangeKeeper,
 	); err != nil {
 		panic(err)
 	}
@@ -278,6 +281,8 @@ func New(
 		}
 		return app.App.InitChainer(ctx, req)
 	})
+
+	app.registerUpgrades()
 
 	if err := app.Load(loadLatest); err != nil {
 		panic(err)
